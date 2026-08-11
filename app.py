@@ -24,14 +24,15 @@ def generar():
 
     resultado = data["results"][0]
 
-
-
+    # Diccionario
     persona = {
         "imagen": resultado["picture"]["large"],
         "genero": resultado["gender"],
         "pais": resultado["location"]["country"],
         "correo": resultado["email"],
         "nombre": f"{resultado['name']['title']} {resultado['name']['first']} {resultado['name']['last']}",
+        "telefono": resultado["phone"],
+        "ciudad": resultado["location"]["city"]
     }
 
     return render_template("persona.html", persona=persona)
@@ -39,4 +40,4 @@ def generar():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(host="0.0.0.0", port=port)
